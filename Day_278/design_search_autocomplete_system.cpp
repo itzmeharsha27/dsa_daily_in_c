@@ -13,7 +13,9 @@ public:
 
     vector<string> input(char c) {
         if (c == '#') {
-            freq[current]++;
+            if (!current.empty())
+                freq[current]++;
+
             current.clear();
             return {};
         }
