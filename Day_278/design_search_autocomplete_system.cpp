@@ -21,6 +21,14 @@ public:
         }
 
         current += c;
+
+        vector<pair<string, int>> candidates;
+
+        for (auto& [sentence, count] : freq) {
+            if (sentence.find(current) == 0)
+                candidates.push_back({sentence, count});
+        }
+
         return {};
     }
 };
