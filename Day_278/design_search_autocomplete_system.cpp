@@ -9,8 +9,6 @@ public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
         for (int i = 0; i < sentences.size(); i++)
             freq[sentences[i]] = times[i];
-
-        current = "";
     }
 
     vector<string> input(char c) {
@@ -25,8 +23,10 @@ public:
         vector<pair<string, int>> candidates;
 
         for (auto& [sentence, count] : freq) {
-            if (sentence.find(current) == 0)
+            if (sentence.size() >= current.size() &&
+                sentence.compare(0, current.size(), current) == 0) {
                 candidates.push_back({sentence, count});
+            }
         }
 
         sort(candidates.begin(), candidates.end(),
