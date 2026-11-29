@@ -37,6 +37,11 @@ public:
                  return a.first < b.first;
              });
 
-        return {};
+        vector<string> result;
+
+        for (int i = 0; i < min(3, (int)candidates.size()); i++)
+            result.push_back(candidates[i].first);
+
+        return result;
     }
 };
