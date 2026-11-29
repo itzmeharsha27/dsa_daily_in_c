@@ -29,6 +29,14 @@ public:
                 candidates.push_back({sentence, count});
         }
 
+        sort(candidates.begin(), candidates.end(),
+             [](const auto& a, const auto& b) {
+                 if (a.second != b.second)
+                     return a.second > b.second;
+
+                 return a.first < b.first;
+             });
+
         return {};
     }
 };
