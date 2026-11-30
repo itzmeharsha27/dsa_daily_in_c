@@ -4,6 +4,8 @@ using namespace std;
 class Solution {
 public:
     string longestCommonPrefix(vector<string>& strs) {
-        return "";
+        string prefix = strs[0];
+
+        return prefix;
     }
 };
