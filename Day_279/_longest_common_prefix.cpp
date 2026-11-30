@@ -12,16 +12,15 @@ public:
         for (int i = 1; i < strs.size(); i++) {
             int j = 0;
 
-            while (j < prefix.size() &&
-                   j < strs[i].size() &&
+            while (j < min(prefix.size(), strs[i].size()) &&
                    prefix[j] == strs[i][j]) {
                 j++;
             }
 
-            prefix = prefix.substr(0, j);
+            prefix.resize(j);
 
             if (prefix.empty())
-                return "";
+                break;
         }
 
         return prefix;
