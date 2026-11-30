@@ -12,7 +12,8 @@ public:
         for (int i = 1; i < strs.size(); i++) {
             int j = 0;
 
-            while (j < min(prefix.size(), strs[i].size()) &&
+            while (j < prefix.size() &&
+                   j < strs[i].size() &&
                    prefix[j] == strs[i][j]) {
                 j++;
             }
@@ -20,7 +21,7 @@ public:
             prefix.resize(j);
 
             if (prefix.empty())
-                break;
+                return "";
         }
 
         return prefix;
