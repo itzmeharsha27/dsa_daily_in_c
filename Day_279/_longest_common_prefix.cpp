@@ -20,7 +20,7 @@ public:
 
             prefix.resize(j);
 
-            if (prefix.empty())
+            if  (prefix.empty())
                 return "";
         }
 
