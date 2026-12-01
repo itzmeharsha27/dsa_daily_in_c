@@ -37,7 +37,18 @@ public:
     }
 
     bool search(string word) {
-        return false;
+        Node* node = root;
+
+        for (char c : word) {
+            int index = c - 'a';
+
+            if (node->child[index] == nullptr)
+                return false;
+
+            node = node->child[index];
+        }
+
+        return node->end;
     }
 
     bool startsWith(string prefix) {
