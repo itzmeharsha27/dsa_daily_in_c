@@ -52,6 +52,17 @@ public:
     }
 
     bool startsWith(string prefix) {
-        return false;
+        Node* node = root;
+
+        for (char c : prefix) {
+            int index = c - 'a';
+
+            if (node->child[index] == nullptr)
+                return false;
+
+            node = node->child[index];
+        }
+
+        return true;
     }
 };
