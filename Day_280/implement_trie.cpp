@@ -22,6 +22,18 @@ public:
     }
 
     void insert(string word) {
+        Node* node = root;
+
+        for (char c : word) {
+            int index = c - 'a';
+
+            if (node->child[index] == nullptr)
+                node->child[index] = new Node();
+
+            node = node->child[index];
+        }
+
+        node->end = true;
     }
 
     bool search(string word) {
