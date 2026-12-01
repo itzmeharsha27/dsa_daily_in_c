@@ -3,26 +3,19 @@ using namespace std;
 
 class Trie {
     struct Node {
-        Node* child[26];
-        bool end;
-
-        Node() {
-            for (int i = 0; i < 26; i++)
-                child[i] = nullptr;
-
-            end = false;
-        }
+        Node* child[26] = {};
+        bool end = false;
     };
 
     Node* root;
 
-    Node* findNode(string word) {
+    Node* findNode(const string& word) {
         Node* node = root;
 
         for (char c : word) {
             int index = c - 'a';
 
-            if (node->child[index] == nullptr)
+            if (!node->child[index])
                 return nullptr;
 
             node = node->child[index];
@@ -42,7 +35,7 @@ public:
         for (char c : word) {
             int index = c - 'a';
 
-            if (node->child[index] == nullptr)
+            if (!node->child[index])
                 node->child[index] = new Node();
 
             node = node->child[index];
@@ -53,7 +46,7 @@ public:
 
     bool search(string word) {
         Node* node = findNode(word);
-        return node != nullptr && node->end;
+        return node && node->end;
     }
 
     bool startsWith(string prefix) {
