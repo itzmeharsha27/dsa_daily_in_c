@@ -3,20 +3,13 @@ using namespace std;
 
 class WordDictionary {
     struct Node {
-        Node* child[26];
-        bool end;
-
-        Node() {
-            for (int i = 0; i < 26; i++)
-                child[i] = nullptr;
-
-            end = false;
-        }
+        Node* child[26] = {};
+        bool end = false;
     };
 
     Node* root;
 
-    bool searchWord(Node* node, string& word, int index) {
+    bool dfs(Node* node, const string& word, int index) {
         if (index == word.size())
             return node->end;
 
@@ -25,7 +18,7 @@ class WordDictionary {
         if (c == '.') {
             for (int i = 0; i < 26; i++) {
                 if (node->child[i] &&
-                    searchWord(node->child[i], word, index + 1))
+                    dfs(node->child[i], word, index + 1))
                     return true;
             }
 
@@ -37,7 +30,7 @@ class WordDictionary {
         if (!node->child[pos])
             return false;
 
-        return searchWord(node->child[pos], word, index + 1);
+        return dfs(node->child[pos], word, index + 1);
     }
 
 public:
@@ -49,18 +42,18 @@ public:
         Node* node = root;
 
         for (char c : word) {
-            int index = c - 'a';
+            int pos = c - 'a';
 
-            if (!node->child[index])
-                node->child[index] = new Node();
+            if (!node->child[pos])
+                node->child[pos] = new Node();
 
-            node = node->child[index];
+            node = node->child[pos];
         }
 
         node->end = true;
     }
 
     bool search(string word) {
-        return searchWord(root, word, 0);
+        return dfs(root, word, 0);
     }
 };
