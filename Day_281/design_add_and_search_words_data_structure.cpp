@@ -20,7 +20,19 @@ class WordDictionary {
         if (index == word.size())
             return node->end;
 
-        int pos = word[index] - 'a';
+        char c = word[index];
+
+        if (c == '.') {
+            for (int i = 0; i < 26; i++) {
+                if (node->child[i] &&
+                    searchWord(node->child[i], word, index + 1))
+                    return true;
+            }
+
+            return false;
+        }
+
+        int pos = c - 'a';
 
         if (!node->child[pos])
             return false;
