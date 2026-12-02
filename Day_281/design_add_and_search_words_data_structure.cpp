@@ -16,6 +16,18 @@ class WordDictionary {
 
     Node* root;
 
+    bool searchWord(Node* node, string& word, int index) {
+        if (index == word.size())
+            return node->end;
+
+        int pos = word[index] - 'a';
+
+        if (!node->child[pos])
+            return false;
+
+        return searchWord(node->child[pos], word, index + 1);
+    }
+
 public:
     WordDictionary() {
         root = new Node();
@@ -37,6 +49,6 @@ public:
     }
 
     bool search(string word) {
-        return false;
+        return searchWord(root, word, 0);
     }
 };
