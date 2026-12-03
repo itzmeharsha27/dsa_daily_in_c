@@ -7,11 +7,11 @@ public:
         sort(words.begin(), words.end());
 
         unordered_set<string> valid;
-        valid.insert("");
-
         string answer = "";
 
-        for (string word : words) {
+        valid.insert("");
+
+        for (const string& word : words) {
             string prefix = word.substr(0, word.size() - 1);
 
             if (valid.count(prefix)) {
@@ -22,6 +22,6 @@ public:
             }
         }
 
-        return   answer;
+        return answer;
     }
 };
