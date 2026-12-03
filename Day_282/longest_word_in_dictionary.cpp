@@ -7,14 +7,12 @@ public:
         sort(words.begin(), words.end());
 
         unordered_set<string> valid;
-        string answer = "";
-
         valid.insert("");
 
-        for (const string& word : words) {
-            string prefix = word.substr(0, word.size() - 1);
+        string answer;
 
-            if (valid.count(prefix)) {
+        for (const string& word : words) {
+            if (valid.count(word.substr(0, word.size() - 1))) {
                 valid.insert(word);
 
                 if (word.size() > answer.size())
