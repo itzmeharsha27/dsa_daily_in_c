@@ -9,10 +9,12 @@ public:
         unordered_set<string> valid;
         valid.insert("");
 
-        string answer;
+        string answer = "";
 
         for (const string& word : words) {
-            if (valid.count(word.substr(0, word.size() - 1))) {
+            string prefix = word.substr(0, word.size() - 1);
+
+            if (valid.count(prefix)) {
                 valid.insert(word);
 
                 if (word.size() > answer.size())
