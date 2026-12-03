@@ -6,6 +6,20 @@ public:
     string longestWord(vector<string>& words) {
         sort(words.begin(), words.end());
 
-        return words[0];
+        unordered_set<string> valid;
+        valid.insert("");
+
+        string answer = "";
+
+        for (string word : words) {
+            string prefix = word.substr(0, word.size() - 1);
+
+            if (valid.count(prefix)) {
+                valid.insert(word);
+                answer = word;
+            }
+        }
+
+        return answer;
     }
 };
