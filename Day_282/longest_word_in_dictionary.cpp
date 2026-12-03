@@ -12,11 +12,20 @@ public:
         string answer = "";
 
         for (string word : words) {
-            string prefix = word.substr(0, word.size() - 1);
+            bool possible = true;
 
-            if (valid.count(prefix)) {
+            for (int i = 1; i < word.size(); i++) {
+                if (!valid.count(word.substr(0, i))) {
+                    possible = false;
+                    break;
+                }
+            }
+
+            if (possible) {
                 valid.insert(word);
-                answer = word;
+
+                if (word.size() > answer.size())
+                    answer = word;
             }
         }
 
