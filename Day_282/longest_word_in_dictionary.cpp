@@ -4,6 +4,8 @@ using namespace std;
 class Solution {
 public:
     string longestWord(vector<string>& words) {
-        return "";
+        sort(words.begin(), words.end());
+
+        return words[0];
     }
 };
