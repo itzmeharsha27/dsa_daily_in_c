@@ -12,16 +12,9 @@ public:
         string answer = "";
 
         for (string word : words) {
-            bool possible = true;
+            string prefix = word.substr(0, word.size() - 1);
 
-            for (int i = 1; i < word.size(); i++) {
-                if (!valid.count(word.substr(0, i))) {
-                    possible = false;
-                    break;
-                }
-            }
-
-            if (possible) {
+            if (valid.count(prefix)) {
                 valid.insert(word);
 
                 if (word.size() > answer.size())
