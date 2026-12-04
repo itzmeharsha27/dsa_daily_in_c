@@ -10,13 +10,13 @@ public:
         string word, result;
 
         while (ss >> word) {
-            string replacement = word;
+            string prefix;
 
-            for (int i = 1; i <= word.size(); i++) {
-                string prefix = word.substr(0, i);
+            for (char c : word) {
+                prefix += c;
 
                 if (roots.count(prefix)) {
-                    replacement = prefix;
+                    word = prefix;
                     break;
                 }
             }
@@ -24,7 +24,7 @@ public:
             if (!result.empty())
                 result += " ";
 
-            result += replacement;
+            result += word;
         }
 
         return result;
