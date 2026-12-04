@@ -7,7 +7,7 @@ public:
         unordered_set<string> roots(dictionary.begin(), dictionary.end());
 
         stringstream ss(sentence);
-        string word, result;
+        string word, answer;
 
         while (ss >> word) {
             string prefix;
@@ -21,12 +21,12 @@ public:
                 }
             }
 
-            if (result.size())
-                result += ' ';
+            if (!answer.empty())
+                answer += " ";
 
-            result += word;
+            answer += word;
         }
 
-        return result;
+        return answer;
     }
 };
