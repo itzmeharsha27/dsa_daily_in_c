@@ -21,11 +21,11 @@ public:
                 }
             }
 
-            result += replacement + " ";
-        }
+            if (!result.empty())
+                result += " ";
 
-        if (!result.empty())
-            result.pop_back();
+            result += replacement;
+        }
 
         return result;
     }
