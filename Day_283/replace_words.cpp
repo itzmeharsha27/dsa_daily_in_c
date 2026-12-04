@@ -4,11 +4,18 @@ using namespace std;
 class Solution {
 public:
     string replaceWords(vector<string>& dictionary, string sentence) {
-        unordered_set<string> roots;
+        unordered_set<string> roots(dictionary.begin(), dictionary.end());
 
-        for (string root : dictionary)
-            roots.insert(root);
+        stringstream ss(sentence);
+        string word, result;
 
-        return "";
+        while (ss >> word) {
+            result += word + " ";
+        }
+
+        if (!result.empty())
+            result.pop_back();
+
+        return result;
     }
 };
