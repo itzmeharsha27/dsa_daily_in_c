@@ -10,7 +10,18 @@ public:
         string word, result;
 
         while (ss >> word) {
-            result += word + " ";
+            string replacement = word;
+
+            for (int i = 1; i <= word.size(); i++) {
+                string prefix = word.substr(0, i);
+
+                if (roots.count(prefix)) {
+                    replacement = prefix;
+                    break;
+                }
+            }
+
+            result += replacement + " ";
         }
 
         if (!result.empty())
