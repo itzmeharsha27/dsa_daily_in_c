@@ -21,8 +21,8 @@ public:
                 }
             }
 
-            if (!result.empty())
-                result += " ";
+            if (result.size())
+                result += ' ';
 
             result += word;
         }
