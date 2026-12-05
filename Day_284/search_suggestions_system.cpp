@@ -13,7 +13,14 @@ public:
 
         for (char c : searchWord) {
             prefix += c;
-            result.push_back({});
+            vector<string> suggestions;
+
+            for (string product : products) {
+                if (product.find(prefix) == 0)
+                    suggestions.push_back(product);
+            }
+
+            result.push_back(suggestions);
         }
 
         return result;
