@@ -15,8 +15,10 @@ public:
             prefix += c;
             vector<string> suggestions;
 
-            for (string product : products) {
-                if (product.find(prefix) == 0) {
+            for (const string& product : products) {
+                if (product.size() >= prefix.size() &&
+                    product.compare(0, prefix.size(), prefix) == 0) {
+
                     suggestions.push_back(product);
 
                     if (suggestions.size() == 3)
