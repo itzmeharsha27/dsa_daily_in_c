@@ -16,8 +16,12 @@ public:
             vector<string> suggestions;
 
             for (string product : products) {
-                if (product.find(prefix) == 0)
+                if (product.find(prefix) == 0) {
                     suggestions.push_back(product);
+
+                    if (suggestions.size() == 3)
+                        break;
+                }
             }
 
             result.push_back(suggestions);
