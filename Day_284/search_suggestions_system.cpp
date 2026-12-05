@@ -8,6 +8,14 @@ public:
 
         sort(products.begin(), products.end());
 
-        return {};
+        vector<vector<string>> result;
+        string prefix;
+
+        for (char c : searchWord) {
+            prefix += c;
+            result.push_back({});
+        }
+
+        return result;
     }
 };
