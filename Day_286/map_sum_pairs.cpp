@@ -13,6 +13,13 @@ public:
     }
 
     int sum(string prefix) {
-        return 0;
+        int total = 0;
+
+        for (auto& [key, value] : mp) {
+            if (key.find(prefix) == 0)
+                total += value;
+        }
+
+        return total;
     }
 };
