@@ -16,8 +16,10 @@ public:
         int total = 0;
 
         for (auto& [key, value] : mp) {
-            if (key.find(prefix) == 0)
+            if (key.size() >= prefix.size() &&
+                key.compare(0, prefix.size(), prefix) == 0) {
                 total += value;
+            }
         }
 
         return total;
