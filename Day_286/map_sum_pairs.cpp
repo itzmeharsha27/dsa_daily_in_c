@@ -29,6 +29,17 @@ public:
     }
 
     int sum(string prefix) {
-        return 0;
+        Node* node = root;
+
+        for (char c : prefix) {
+            int index = c - 'a';
+
+            if (!node->child[index])
+                return 0;
+
+            node = node->child[index];
+        }
+
+        return node->total;
     }
 };
