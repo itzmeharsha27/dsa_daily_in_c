@@ -15,6 +15,17 @@ public:
     }
 
     void insert(string key, int val) {
+        Node* node = root;
+
+        for (char c : key) {
+            int index = c - 'a';
+
+            if (!node->child[index])
+                node->child[index] = new Node();
+
+            node = node->child[index];
+            node->total += val;
+        }
     }
 
     int sum(string prefix) {
