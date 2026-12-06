@@ -15,11 +15,9 @@ public:
     int sum(string prefix) {
         int total = 0;
 
-        for (auto& [key, value] : mp) {
-            if (key.size() >= prefix.size() &&
-                key.compare(0, prefix.size(), prefix) == 0) {
+        for (const auto& [key, value] : mp) {
+            if (key.compare(0, prefix.size(), prefix) == 0)
                 total += value;
-            }
         }
 
         return total;
