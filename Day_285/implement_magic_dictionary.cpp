@@ -9,7 +9,7 @@ public:
     }
 
     void buildDict(vector<string> dictionary) {
-        words = dictionary;
+        words = move(dictionary);
     }
 
     bool search(string searchWord) {
@@ -20,8 +20,7 @@ public:
             int differences = 0;
 
             for (int i = 0; i < word.size(); i++) {
-                if (word[i] != searchWord[i])
-                    differences++;
+                differences += (word[i] != searchWord[i]);
 
                 if (differences > 1)
                     break;
