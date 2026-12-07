@@ -17,14 +17,17 @@ public:
             if (word.size() != searchWord.size())
                 continue;
 
-            int diff = 0;
+            int differences = 0;
 
             for (int i = 0; i < word.size(); i++) {
-                if (word[i] != searchWord[i] && ++diff > 1)
+                if (word[i] != searchWord[i])
+                    differences++;
+
+                if (differences > 1)
                     break;
             }
 
-            if (diff == 1)
+            if (differences == 1)
                 return true;
         }
 
