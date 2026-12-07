@@ -22,6 +22,9 @@ public:
             for (int i = 0; i < word.size(); i++) {
                 if (word[i] != searchWord[i])
                     differences++;
+
+                if (differences > 1)
+                    break;
             }
 
             if (differences == 1)
