@@ -23,6 +23,23 @@ class FileSystem {
         return parts;
     }
 
+    Node* traverse(string path, bool create = false) {
+        Node* node = root;
+
+        for (string part : split(path)) {
+            if (!node->children.count(part)) {
+                if (!create)
+                    return nullptr;
+
+                node->children[part] = new Node();
+            }
+
+            node = node->children[part];
+        }
+
+        return node;
+    }
+
 public:
     FileSystem() {
         root = new Node();
