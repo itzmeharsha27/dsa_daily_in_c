@@ -2,8 +2,18 @@
 using namespace std;
 
 class FileSystem {
+    struct Node {
+        map<string, Node*> children;
+        bool isFile = false;
+        string content;
+    };
+
+    Node* root;
+
 public:
-    FileSystem() {}
+    FileSystem() {
+        root = new Node();
+    }
 
     vector<string> ls(string path) {
         return {};
