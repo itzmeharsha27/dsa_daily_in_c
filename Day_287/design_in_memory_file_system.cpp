@@ -46,7 +46,19 @@ public:
     }
 
     vector<string> ls(string path) {
-        return {};
+        Node* node = traverse(path);
+
+        if (node->isFile) {
+            vector<string> parts = split(path);
+            return {parts.back()};
+        }
+
+        vector<string> result;
+
+        for (auto& [name, child] : node->children)
+            result.push_back(name);
+
+        return result;
     }
 
     void mkdir(string path) {
