@@ -10,6 +10,19 @@ class FileSystem {
 
     Node* root;
 
+    vector<string> split(string path) {
+        vector<string> parts;
+        stringstream ss(path);
+        string part;
+
+        while (getline(ss, part, '/')) {
+            if (!part.empty())
+                parts.push_back(part);
+        }
+
+        return parts;
+    }
+
 public:
     FileSystem() {
         root = new Node();
