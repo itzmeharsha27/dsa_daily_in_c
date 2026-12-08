@@ -49,7 +49,9 @@ public:
         return {};
     }
 
-    void mkdir(string path) {}
+    void mkdir(string path) {
+        traverse(path, true);
+    }
 
     void addContentToFile(string filePath, string content) {}
 
