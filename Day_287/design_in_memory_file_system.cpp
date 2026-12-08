@@ -65,7 +65,7 @@ public:
         traverse(path, true);
     }
 
-    void addContentToFile(string filePath, string content) {
+    void addContentToFile(string filePath,  string content) {
         Node* node = traverse(filePath, true);
         node->isFile = true;
         node->content += content;
