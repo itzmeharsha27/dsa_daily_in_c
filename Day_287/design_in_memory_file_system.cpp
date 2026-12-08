@@ -60,6 +60,6 @@ public:
     }
 
     string readContentFromFile(string filePath) {
-        return "";
+        return traverse(filePath)->content;
     }
 };
