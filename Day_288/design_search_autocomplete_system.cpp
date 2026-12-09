@@ -9,6 +9,7 @@ class AutocompleteSystem {
 
     Node* root;
     unordered_map<string, int> frequency;
+    string current;
 
     void insert(string sentence) {
         Node* node = root;
@@ -36,28 +37,28 @@ class AutocompleteSystem {
         return node;
     }
 
-    void collect(Node* node, string& current,
+    void collect(Node* node, string& currentWord,
                  vector<string>& result) {
         if (node->isEnd)
-            result.push_back(current);
+            result.push_back(currentWord);
 
         for (auto& [ch, child] : node->children) {
-            current.push_back(ch);
-            collect(child, current, result);
-            current.pop_back();
+            currentWord.push_back(ch);
+            collect(child, currentWord, result);
+            currentWord.pop_back();
         }
     }
 
-    vector<string> getSuggestions(string prefix) {
-        Node* node = search(prefix);
+    vector<string> getSuggestions() {
+        Node* node = search(current);
 
         if (!node)
             return {};
 
         vector<string> result;
-        string current = prefix;
+        string word = current;
 
-        collect(node, current, result);
+        collect(node, word, result);
 
         sort(result.begin(), result.end(),
              [&](string a, string b) {
@@ -84,6 +85,15 @@ public:
     }
 
     vector<string> input(char c) {
-        return {};
+        if (c == '#') {
+            frequency[current]++;
+            insert(current);
+            current.clear();
+            return {};
+        }
+
+        current.push_back(c);
+
+        return getSuggestions();
     }
 };
