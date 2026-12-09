@@ -8,6 +8,20 @@ class AutocompleteSystem {
     };
 
     Node* root;
+    unordered_map<string, int> frequency;
+
+    void insert(string sentence) {
+        Node* node = root;
+
+        for (char c : sentence) {
+            if (!node->children.count(c))
+                node->children[c] = new Node();
+
+            node = node->children[c];
+        }
+
+        node->isEnd = true;
+    }
 
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
