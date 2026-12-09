@@ -36,6 +36,18 @@ class AutocompleteSystem {
         return node;
     }
 
+    void collect(Node* node, string& current,
+                 vector<string>& result) {
+        if (node->isEnd)
+            result.push_back(current);
+
+        for (auto& [ch, child] : node->children) {
+            current.push_back(ch);
+            collect(child, current, result);
+            current.pop_back();
+        }
+    }
+
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
         root = new Node();
