@@ -26,6 +26,11 @@ class AutocompleteSystem {
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
         root = new Node();
+
+        for (int i = 0; i < sentences.size(); i++) {
+            frequency[sentences[i]] += times[i];
+            insert(sentences[i]);
+        }
     }
 
     vector<string> input(char c) {
