@@ -37,15 +37,15 @@ class AutocompleteSystem {
         return node;
     }
 
-    void collect(Node* node, string& currentWord,
+    void collect(Node* node, string& word,
                  vector<string>& result) {
         if (node->isEnd)
-            result.push_back(currentWord);
+            result.push_back(word);
 
         for (auto& [ch, child] : node->children) {
-            currentWord.push_back(ch);
-            collect(child, currentWord, result);
-            currentWord.pop_back();
+            word.push_back(ch);
+            collect(child, word, result);
+            word.pop_back();
         }
     }
 
@@ -61,7 +61,7 @@ class AutocompleteSystem {
         collect(node, word, result);
 
         sort(result.begin(), result.end(),
-             [&](string a, string b) {
+             [&](const string& a, const string& b) {
                  if (frequency[a] != frequency[b])
                      return frequency[a] > frequency[b];
 
@@ -89,6 +89,7 @@ public:
             frequency[current]++;
             insert(current);
             current.clear();
+
             return {};
         }
 
