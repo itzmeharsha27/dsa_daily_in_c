@@ -48,6 +48,31 @@ class AutocompleteSystem {
         }
     }
 
+    vector<string> getSuggestions(string prefix) {
+        Node* node = search(prefix);
+
+        if (!node)
+            return {};
+
+        vector<string> result;
+        string current = prefix;
+
+        collect(node, current, result);
+
+        sort(result.begin(), result.end(),
+             [&](string a, string b) {
+                 if (frequency[a] != frequency[b])
+                     return frequency[a] > frequency[b];
+
+                 return a < b;
+             });
+
+        if (result.size() > 3)
+            result.resize(3);
+
+        return result;
+    }
+
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
         root = new Node();
