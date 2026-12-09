@@ -23,6 +23,19 @@ class AutocompleteSystem {
         node->isEnd = true;
     }
 
+    Node* search(string prefix) {
+        Node* node = root;
+
+        for (char c : prefix) {
+            if (!node->children.count(c))
+                return nullptr;
+
+            node = node->children[c];
+        }
+
+        return node;
+    }
+
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
         root = new Node();
