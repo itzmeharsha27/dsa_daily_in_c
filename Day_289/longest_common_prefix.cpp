@@ -7,6 +7,8 @@ public:
         if (strs.empty())
             return "";
 
-        return strs[0];
+        string prefix = strs[0];
+
+        return prefix;
     }
 };
