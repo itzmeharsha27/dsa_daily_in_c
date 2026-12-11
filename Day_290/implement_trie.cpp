@@ -51,7 +51,6 @@ public:
 
     bool search(string word) {
         Node* node = traverse(word);
-
         return node && node->isEnd;
     }
 
