@@ -50,7 +50,9 @@ public:
     }
 
     bool search(string word) {
-        return false;
+        Node* node = traverse(word);
+
+        return node && node->isEnd;
     }
 
     bool startsWith(string prefix) {
