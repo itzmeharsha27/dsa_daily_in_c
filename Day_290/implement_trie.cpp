@@ -14,6 +14,21 @@ class Trie {
 
     Node* root;
 
+    Node* traverse(string word) {
+        Node* node = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!node->children[index])
+                return nullptr;
+
+            node = node->children[index];
+        }
+
+        return node;
+    }
+
 public:
     Trie() {
         root = new Node();
