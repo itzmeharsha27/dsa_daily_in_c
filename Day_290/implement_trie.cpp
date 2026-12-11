@@ -56,6 +56,6 @@ public:
     }
 
     bool startsWith(string prefix) {
-        return false;
+        return traverse(prefix) != nullptr;
     }
 };
