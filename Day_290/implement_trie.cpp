@@ -34,7 +34,20 @@ public:
         root = new Node();
     }
 
-    void insert(string word) {}
+    void insert(string word) {
+        Node* node = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!node->children[index])
+                node->children[index] = new Node();
+
+            node = node->children[index];
+        }
+
+        node->isEnd = true;
+    }
 
     bool search(string word) {
         return false;
