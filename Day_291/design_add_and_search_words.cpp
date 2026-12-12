@@ -15,27 +15,27 @@ class WordDictionary {
     Node* root;
 
     bool dfs(Node* node, string& word, int index) {
+        if (!node)
+            return false;
+
         if (index == word.size())
             return node->isEnd;
 
         char ch = word[index];
 
-        if (ch != '.') {
-            int pos = ch - 'a';
+        if (ch == '.') {
+            for (int i = 0; i < 26; i++) {
+                if (node->children[i] &&
+                    dfs(node->children[i], word, index + 1))
+                    return true;
+            }
 
-            if (!node->children[pos])
-                return false;
-
-            return dfs(node->children[pos], word, index + 1);
+            return false;
         }
 
-        for (int i = 0; i < 26; i++) {
-            if (node->children[i] &&
-                dfs(node->children[i], word, index + 1))
-                return true;
-        }
+        int pos = ch - 'a';
 
-        return false;
+        return dfs(node->children[pos], word, index + 1);
     }
 
 public:
