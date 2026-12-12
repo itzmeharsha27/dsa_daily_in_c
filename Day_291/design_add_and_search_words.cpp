@@ -20,9 +20,8 @@ class WordDictionary {
 
         if (word[index] == '.') {
             for (int i = 0; i < 26; i++) {
-                Node* child = node->children[i];
-
-                if (child && dfs(child, word, index + 1))
+                if (node->children[i] &&
+                    dfs(node->children[i], word, index + 1))
                     return true;
             }
 
@@ -31,12 +30,10 @@ class WordDictionary {
 
         int pos = word[index] - 'a';
 
-        Node* child = node->children[pos];
-
-        if (!child)
+        if (!node->children[pos])
             return false;
 
-        return dfs(child, word, index + 1);
+        return dfs(node->children[pos], word, index + 1);
     }
 
 public:
