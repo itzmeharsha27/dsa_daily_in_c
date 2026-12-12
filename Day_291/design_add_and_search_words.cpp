@@ -14,6 +14,30 @@ class WordDictionary {
 
     Node* root;
 
+    bool dfs(Node* node, string& word, int index) {
+        if (index == word.size())
+            return node->isEnd;
+
+        char ch = word[index];
+
+        if (ch != '.') {
+            int pos = ch - 'a';
+
+            if (!node->children[pos])
+                return false;
+
+            return dfs(node->children[pos], word, index + 1);
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (node->children[i] &&
+                dfs(node->children[i], word, index + 1))
+                return true;
+        }
+
+        return false;
+    }
+
 public:
     WordDictionary() {
         root = new Node();
@@ -35,17 +59,6 @@ public:
     }
 
     bool search(string word) {
-        Node* node = root;
-
-        for (char ch : word) {
-            int index = ch - 'a';
-
-            if (!node->children[index])
-                return false;
-
-            node = node->children[index];
-        }
-
-        return node->isEnd;
+        return dfs(root, word, 0);
     }
 };
