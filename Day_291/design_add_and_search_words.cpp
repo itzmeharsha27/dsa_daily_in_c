@@ -19,7 +19,20 @@ public:
         root = new Node();
     }
 
-    void addWord(string word) {}
+    void addWord(string word) {
+        Node* node = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!node->children[index])
+                node->children[index] = new Node();
+
+            node = node->children[index];
+        }
+
+        node->isEnd = true;
+    }
 
     bool search(string word) {
         return false;
