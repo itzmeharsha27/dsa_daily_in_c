@@ -35,6 +35,17 @@ public:
     }
 
     bool search(string word) {
-        return false;
+        Node* node = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!node->children[index])
+                return false;
+
+            node = node->children[index];
+        }
+
+        return node->isEnd;
     }
 };
