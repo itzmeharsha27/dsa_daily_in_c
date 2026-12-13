@@ -20,8 +20,9 @@ public:
                 }
             }
 
-            if (valid && word.size() > answer.size())
+            if (valid && word.size() > answer.size()) {
                 answer = word;
+            }
         }
 
         return answer;
