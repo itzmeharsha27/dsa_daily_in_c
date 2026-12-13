@@ -19,6 +19,9 @@ public:
                     break;
                 }
             }
+
+            if (valid && word.size() > answer.size())
+                answer = word;
         }
 
         return answer;
