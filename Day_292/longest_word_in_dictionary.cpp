@@ -8,20 +8,17 @@ public:
 
         sort(words.begin(), words.end());
 
+        unordered_set<string> valid = {""};
         string answer = "";
 
         for (string word : words) {
-            bool valid = true;
+            string prefix = word.substr(0, word.size() - 1);
 
-            for (int i = 1; i <= word.size(); i++) {
-                if (!st.count(word.substr(0, i))) {
-                    valid = false;
-                    break;
-                }
-            }
+            if (valid.count(prefix)) {
+                valid.insert(word);
 
-            if (valid && word.size() > answer.size()) {
-                answer = word;
+                if (word.size() > answer.size())
+                    answer = word;
             }
         }
 
