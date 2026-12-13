@@ -8,6 +8,19 @@ public:
 
         sort(words.begin(), words.end());
 
-        return "";
+        string answer = "";
+
+        for (string word : words) {
+            bool valid = true;
+
+            for (int i = 1; i <= word.size(); i++) {
+                if (!st.count(word.substr(0, i))) {
+                    valid = false;
+                    break;
+                }
+            }
+        }
+
+        return answer;
     }
 };
