@@ -11,7 +11,7 @@ public:
         unordered_set<string> valid = {""};
         string answer = "";
 
-        for (string word : words) {
+        for (string& word : words) {
             string prefix = word.substr(0, word.size() - 1);
 
             if (valid.count(prefix)) {
