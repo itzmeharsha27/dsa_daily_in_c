@@ -55,6 +55,20 @@ public:
     }
 
     string replaceWords(vector<string>& dictionary, string sentence) {
-        return "";
+        for (string& word : dictionary)
+            insert(word);
+
+        stringstream ss(sentence);
+        string word;
+        string result = "";
+
+        while (ss >> word) {
+            result += findRoot(word) + " ";
+        }
+
+        if (!result.empty())
+            result.pop_back();
+
+        return result;
     }
 };
