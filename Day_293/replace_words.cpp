@@ -29,6 +29,26 @@ class Solution {
         node->isEnd = true;
     }
 
+    string findRoot(string word) {
+        Node* node = root;
+        string prefix = "";
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!node->children[index])
+                return word;
+
+            prefix += ch;
+            node = node->children[index];
+
+            if (node->isEnd)
+                return prefix;
+        }
+
+        return word;
+    }
+
 public:
     Solution() {
         root = new Node();
