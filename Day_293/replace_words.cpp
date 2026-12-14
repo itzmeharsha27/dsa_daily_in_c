@@ -50,24 +50,21 @@ class Solution {
     }
 
 public:
-    Solution() {
-        root = new Node();
-    }
-
     string replaceWords(vector<string>& dictionary, string sentence) {
+        root = new Node();
+
         for (string& word : dictionary)
             insert(word);
 
         stringstream ss(sentence);
-        string word;
-        string result = "";
+        string word, result;
 
         while (ss >> word) {
-            result += findRoot(word) + " ";
-        }
+            if (!result.empty())
+                result += " ";
 
-        if (!result.empty())
-            result.pop_back();
+            result += findRoot(word);
+        }
 
         return result;
     }
