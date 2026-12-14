@@ -14,6 +14,21 @@ class Solution {
 
     Node* root;
 
+    void insert(string word) {
+        Node* node = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!node->children[index])
+                node->children[index] = new Node();
+
+            node = node->children[index];
+        }
+
+        node->isEnd = true;
+    }
+
 public:
     Solution() {
         root = new Node();
