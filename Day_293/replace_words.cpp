@@ -14,7 +14,7 @@ class Solution {
 
     Node* root;
 
-    void insert(string word) {
+    void insert(const string& word) {
         Node* node = root;
 
         for (char ch : word) {
@@ -29,9 +29,9 @@ class Solution {
         node->isEnd = true;
     }
 
-    string findRoot(string word) {
+    string findRoot(const string& word) {
         Node* node = root;
-        string prefix = "";
+        string prefix;
 
         for (char ch : word) {
             int index = ch - 'a';
@@ -53,7 +53,7 @@ public:
     string replaceWords(vector<string>& dictionary, string sentence) {
         root = new Node();
 
-        for (string& word : dictionary)
+        for (const string& word : dictionary)
             insert(word);
 
         stringstream ss(sentence);
