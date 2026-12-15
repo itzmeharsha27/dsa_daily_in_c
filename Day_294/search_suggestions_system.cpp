@@ -10,8 +10,16 @@ public:
             prefix += ch;
 
             auto it = lower_bound(products.begin(), products.end(), prefix);
+            vector<string> suggestions;
 
-            result.push_back({});
+            while (it != products.end() &&
+                   suggestions.size() < 3 &&
+                   it->compare(0, prefix.size(), prefix) == 0) {
+                suggestions.push_back(*it);
+                ++it;
+            }
+
+            result.push_back(suggestions);
         }
 
         return result;
