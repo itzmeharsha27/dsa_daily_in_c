@@ -5,18 +5,25 @@ public:
 
         vector<vector<string>> result;
         string prefix;
+        bool found = true;
 
         for (char ch : searchWord) {
             prefix += ch;
-
-            auto it = lower_bound(products.begin(), products.end(), prefix);
             vector<string> suggestions;
 
-            while (it != products.end() &&
-                   suggestions.size() < 3 &&
-                   it->compare(0, prefix.size(), prefix) == 0) {
-                suggestions.push_back(*it);
-                ++it;
+            if (found) {
+                auto it = lower_bound(products.begin(), products.end(), prefix);
+
+                while (it != products.end() &&
+                       suggestions.size() < 3 &&
+                       it->compare(0, prefix.size(), prefix) == 0) {
+                    suggestions.push_back(*it);
+                    ++it;
+                }
+
+                if (suggestions.empty()) {
+                    found = false;
+                }
             }
 
             result.push_back(suggestions);
