@@ -4,6 +4,13 @@ public:
         sort(products.begin(), products.end());
 
         vector<vector<string>> result;
+        string prefix;
+
+        for (char ch : searchWord) {
+            prefix += ch;
+            result.push_back({});
+        }
+
         return result;
     }
 };
