@@ -8,6 +8,9 @@ public:
 
         for (char ch : searchWord) {
             prefix += ch;
+
+            auto it = lower_bound(products.begin(), products.end(), prefix);
+
             result.push_back({});
         }
 
