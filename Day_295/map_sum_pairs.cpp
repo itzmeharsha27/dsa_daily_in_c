@@ -13,7 +13,9 @@ public:
         int total = 0;
 
         for (auto& p : mp) {
-            total += p.second;
+            if (p.first.find(prefix) == 0) {
+                total += p.second;
+            }
         }
 
         return total;
