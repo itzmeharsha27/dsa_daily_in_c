@@ -1,23 +1,20 @@
 class MapSum {
-    unordered_map<string, int> mp;
+    struct Node {
+        Node* children[26] = {};
+        int sum = 0;
+    };
+
+    Node* root;
 
 public:
     MapSum() {
+        root = new Node();
     }
 
     void insert(string key, int val) {
-        mp[key] = val;
     }
 
     int sum(string prefix) {
-        int total = 0;
-
-        for (auto& p : mp) {
-            if (p.first.find(prefix) == 0) {
-                total += p.second;
-            }
-        }
-
-        return total;
+        return 0;
     }
 };
