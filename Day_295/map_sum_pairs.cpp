@@ -10,6 +10,12 @@ public:
     }
 
     int sum(string prefix) {
-        return 0;
+        int total = 0;
+
+        for (auto& p : mp) {
+            total += p.second;
+        }
+
+        return total;
     }
 };
