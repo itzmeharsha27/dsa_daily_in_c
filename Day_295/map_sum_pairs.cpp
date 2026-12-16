@@ -5,6 +5,7 @@ class MapSum {
     };
 
     Node* root;
+    unordered_map<string, int> mp;
 
 public:
     MapSum() {
@@ -12,6 +13,9 @@ public:
     }
 
     void insert(string key, int val) {
+        int delta = val - mp[key];
+        mp[key] = val;
+
         Node* curr = root;
 
         for (char ch : key) {
@@ -22,7 +26,7 @@ public:
             }
 
             curr = curr->children[index];
-            curr->sum += val;
+            curr->sum += delta;
         }
     }
 
