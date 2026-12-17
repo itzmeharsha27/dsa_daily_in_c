@@ -11,8 +11,16 @@ public:
 
     bool search(string searchWord) {
         for (string word : words) {
-            if (word.size() == searchWord.size()) {
-                return false;
+            if (word.size() != searchWord.size()) {
+                continue;
+            }
+
+            int differences = 0;
+
+            for (int i = 0; i < word.size(); i++) {
+                if (word[i] != searchWord[i]) {
+                    differences++;
+                }
             }
         }
 
