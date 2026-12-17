@@ -10,6 +10,12 @@ public:
     }
 
     bool search(string searchWord) {
+        for (string word : words) {
+            if (word.size() == searchWord.size()) {
+                return false;
+            }
+        }
+
         return false;
     }
 };
