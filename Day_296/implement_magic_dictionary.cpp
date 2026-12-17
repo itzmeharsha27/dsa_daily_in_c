@@ -6,7 +6,11 @@ public:
     }
 
     void buildDict(vector<string> dictionary) {
-        words = dictionary;
+        words.clear();
+
+        for (string word : dictionary) {
+            words.push_back(word);
+        }
     }
 
     bool search(string searchWord) {
