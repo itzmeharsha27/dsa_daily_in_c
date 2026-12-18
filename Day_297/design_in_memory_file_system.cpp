@@ -64,6 +64,23 @@ public:
     }
 
     vector<string> ls(string path) {
-        return {};
+        Node* curr = root;
+        vector<string> parts = split(path);
+
+        for (string part : parts) {
+            curr = curr->children[part];
+        }
+
+        if (curr->isFile) {
+            return {parts.back()};
+        }
+
+        vector<string> result;
+
+        for (auto& entry : curr->children) {
+            result.push_back(entry.first);
+        }
+
+        return result;
     }
 };
