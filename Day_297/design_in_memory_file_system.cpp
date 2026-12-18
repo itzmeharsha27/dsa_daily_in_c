@@ -26,11 +26,20 @@ public:
         root = new Node();
     }
 
-    vector<string> ls(string path) {
-        return {};
+    void mkdir(string path) {
+        Node* curr = root;
+
+        for (string part : split(path)) {
+            if (!curr->children.count(part)) {
+                curr->children[part] = new Node();
+            }
+
+            curr = curr->children[part];
+        }
     }
 
-    void mkdir(string path) {
+    vector<string> ls(string path) {
+        return {};
     }
 
     void addContentToFile(string filePath, string content) {
