@@ -40,11 +40,8 @@ public:
 
     void addContentToFile(string filePath, string content) {
         Node* curr = root;
-        vector<string> parts = split(filePath);
 
-        for (int i = 0; i < parts.size(); i++) {
-            string part = parts[i];
-
+        for (string part : split(filePath)) {
             if (!curr->children.count(part)) {
                 curr->children[part] = new Node();
             }
@@ -56,11 +53,17 @@ public:
         curr->content += content;
     }
 
-    vector<string> ls(string path) {
-        return {};
+    string readContentFromFile(string filePath) {
+        Node* curr = root;
+
+        for (string part : split(filePath)) {
+            curr = curr->children[part];
+        }
+
+        return curr->content;
     }
 
-    string readContentFromFile(string filePath) {
-        return "";
+    vector<string> ls(string path) {
+        return {};
     }
 };
