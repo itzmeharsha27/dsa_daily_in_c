@@ -21,6 +21,16 @@ class FileSystem {
         return parts;
     }
 
+    Node* getNode(string path) {
+        Node* curr = root;
+
+        for (string part : split(path)) {
+            curr = curr->children[part];
+        }
+
+        return curr;
+    }
+
 public:
     FileSystem() {
         root = new Node();
@@ -54,22 +64,12 @@ public:
     }
 
     string readContentFromFile(string filePath) {
-        Node* curr = root;
-
-        for (string part : split(filePath)) {
-            curr = curr->children[part];
-        }
-
-        return curr->content;
+        return getNode(filePath)->content;
     }
 
     vector<string> ls(string path) {
-        Node* curr = root;
+        Node* curr = getNode(path);
         vector<string> parts = split(path);
-
-        for (string part : parts) {
-            curr = curr->children[part];
-        }
 
         if (curr->isFile) {
             return {parts.back()};
