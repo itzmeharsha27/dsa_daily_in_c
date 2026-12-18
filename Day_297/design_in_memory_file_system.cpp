@@ -38,11 +38,26 @@ public:
         }
     }
 
-    vector<string> ls(string path) {
-        return {};
+    void addContentToFile(string filePath, string content) {
+        Node* curr = root;
+        vector<string> parts = split(filePath);
+
+        for (int i = 0; i < parts.size(); i++) {
+            string part = parts[i];
+
+            if (!curr->children.count(part)) {
+                curr->children[part] = new Node();
+            }
+
+            curr = curr->children[part];
+        }
+
+        curr->isFile = true;
+        curr->content += content;
     }
 
-    void addContentToFile(string filePath, string content) {
+    vector<string> ls(string path) {
+        return {};
     }
 
     string readContentFromFile(string filePath) {
