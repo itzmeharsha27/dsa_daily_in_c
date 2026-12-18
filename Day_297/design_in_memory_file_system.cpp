@@ -36,6 +36,23 @@ public:
         root = new Node();
     }
 
+    vector<string> ls(string path) {
+        Node* curr = getNode(path);
+        vector<string> parts = split(path);
+
+        if (curr->isFile) {
+            return {parts.back()};
+        }
+
+        vector<string> result;
+
+        for (auto& entry : curr->children) {
+            result.push_back(entry.first);
+        }
+
+        return result;
+    }
+
     void mkdir(string path) {
         Node* curr = root;
 
@@ -65,22 +82,5 @@ public:
 
     string readContentFromFile(string filePath) {
         return getNode(filePath)->content;
-    }
-
-    vector<string> ls(string path) {
-        Node* curr = getNode(path);
-        vector<string> parts = split(path);
-
-        if (curr->isFile) {
-            return {parts.back()};
-        }
-
-        vector<string> result;
-
-        for (auto& entry : curr->children) {
-            result.push_back(entry.first);
-        }
-
-        return result;
     }
 };
