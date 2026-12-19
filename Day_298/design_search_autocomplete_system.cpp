@@ -16,6 +16,15 @@ public:
         }
 
         prefix += c;
-        return {};
+
+        vector<string> matches;
+
+        for (auto& entry : frequency) {
+            if (entry.first.find(prefix) == 0) {
+                matches.push_back(entry.first);
+            }
+        }
+
+        return matches;
     }
 };
