@@ -1,0 +1,9 @@
+class AutocompleteSystem {
+public:
+    AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
+    }
+
+    vector<string> input(char c) {
+        return {};
+    }
+};
