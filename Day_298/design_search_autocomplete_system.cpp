@@ -20,7 +20,7 @@ public:
 
         vector<string> matches;
 
-        for (auto& entry : frequency) {
+        for (const auto& entry : frequency) {
             const string& sentence = entry.first;
 
             if (sentence.compare(0, prefix.size(), prefix) == 0) {
