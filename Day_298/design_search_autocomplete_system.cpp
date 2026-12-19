@@ -11,6 +11,7 @@ public:
 
     vector<string> input(char c) {
         if (c == '#') {
+            frequency[prefix]++;
             prefix.clear();
             return {};
         }
@@ -32,6 +33,10 @@ public:
 
             return a < b;
         });
+
+        if (matches.size() > 3) {
+            matches.resize(3);
+        }
 
         return matches;
     }
