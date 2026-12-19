@@ -1,5 +1,6 @@
 class AutocompleteSystem {
     unordered_map<string, int> frequency;
+    string prefix;
 
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
@@ -9,6 +10,12 @@ public:
     }
 
     vector<string> input(char c) {
+        if (c == '#') {
+            prefix.clear();
+            return {};
+        }
+
+        prefix += c;
         return {};
     }
 };
