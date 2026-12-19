@@ -5,7 +5,7 @@ class AutocompleteSystem {
 public:
     AutocompleteSystem(vector<string>& sentences, vector<int>& times) {
         for (int i = 0; i < sentences.size(); i++) {
-            frequency[sentences[i]] = times[i];
+            frequency[sentences[i]] += times[i];
         }
     }
 
@@ -21,12 +21,14 @@ public:
         vector<string> matches;
 
         for (auto& entry : frequency) {
-            if (entry.first.find(prefix) == 0) {
-                matches.push_back(entry.first);
+            const string& sentence = entry.first;
+
+            if (sentence.compare(0, prefix.size(), prefix) == 0) {
+                matches.push_back(sentence);
             }
         }
 
-        sort(matches.begin(), matches.end(), [&](string a, string b) {
+        sort(matches.begin(), matches.end(), [&](const string& a, const string& b) {
             if (frequency[a] != frequency[b]) {
                 return frequency[a] > frequency[b];
             }
