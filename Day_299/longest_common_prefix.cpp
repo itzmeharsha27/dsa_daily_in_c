@@ -17,6 +17,10 @@ public:
             }
 
             prefix = prefix.substr(0, j);
+
+            if (prefix.empty()) {
+                return "";
+            }
         }
 
         return prefix;
