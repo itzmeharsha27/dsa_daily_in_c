@@ -5,6 +5,8 @@ public:
             return "";
         }
 
-        return "";
+        string prefix = strs[0];
+
+        return prefix;
     }
 };
