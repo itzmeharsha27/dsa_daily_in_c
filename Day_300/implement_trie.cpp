@@ -6,6 +6,22 @@ class Trie {
 
     Node* root;
 
+    Node* findNode(string word) {
+        Node* curr = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!curr->children[index]) {
+                return nullptr;
+            }
+
+            curr = curr->children[index];
+        }
+
+        return curr;
+    }
+
 public:
     Trie() {
         root = new Node();
@@ -28,34 +44,11 @@ public:
     }
 
     bool search(string word) {
-        Node* curr = root;
-
-        for (char ch : word) {
-            int index = ch - 'a';
-
-            if (!curr->children[index]) {
-                return false;
-            }
-
-            curr = curr->children[index];
-        }
-
-        return curr->isEnd;
+        Node* curr = findNode(word);
+        return curr != nullptr && curr->isEnd;
     }
 
     bool startsWith(string prefix) {
-        Node* curr = root;
-
-        for (char ch : prefix) {
-            int index = ch - 'a';
-
-            if (!curr->children[index]) {
-                return false;
-            }
-
-            curr = curr->children[index];
-        }
-
-        return true;
+        return findNode(prefix) != nullptr;
     }
 };
