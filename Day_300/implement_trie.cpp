@@ -1,6 +1,14 @@
 class Trie {
+    struct Node {
+        Node* children[26] = {};
+        bool isEnd = false;
+    };
+
+    Node* root;
+
 public:
     Trie() {
+        root = new Node();
     }
 
     void insert(string word) {
