@@ -44,6 +44,18 @@ public:
     }
 
     bool startsWith(string prefix) {
-        return false;
+        Node* curr = root;
+
+        for (char ch : prefix) {
+            int index = ch - 'a';
+
+            if (!curr->children[index]) {
+                return false;
+            }
+
+            curr = curr->children[index];
+        }
+
+        return true;
     }
 };
