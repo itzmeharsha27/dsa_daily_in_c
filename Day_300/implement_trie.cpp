@@ -6,7 +6,7 @@ class Trie {
 
     Node* root;
 
-    Node* findNode(string word) {
+    Node* findNode(const string& word) {
         Node* curr = root;
 
         for (char ch : word) {
@@ -45,6 +45,7 @@ public:
 
     bool search(string word) {
         Node* curr = findNode(word);
+
         return curr != nullptr && curr->isEnd;
     }
 
