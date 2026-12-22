@@ -6,7 +6,7 @@ class WordDictionary {
 
     Node* root;
 
-    bool dfs(Node* node, string& word, int index) {
+    bool dfs(Node* node, const string& word, int index) {
         if (index == word.size()) {
             return node->isEnd;
         }
