@@ -12,6 +12,19 @@ public:
     }
 
     void addWord(string word) {
+        Node* curr = root;
+
+        for (char ch : word) {
+            int index = ch - 'a';
+
+            if (!curr->children[index]) {
+                curr->children[index] = new Node();
+            }
+
+            curr = curr->children[index];
+        }
+
+        curr->isEnd = true;
     }
 
     bool search(string word) {
