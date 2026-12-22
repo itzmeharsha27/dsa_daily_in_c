@@ -54,7 +54,7 @@ public:
         curr->isEnd = true;
     }
 
-    bool search(string word) {
+    bool search(string word)  {
         return dfs(root, word, 0);
     }
 };
