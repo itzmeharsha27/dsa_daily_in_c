@@ -11,7 +11,20 @@ class WordDictionary {
             return node->isEnd;
         }
 
-        int pos = word[index] - 'a';
+        char ch = word[index];
+
+        if (ch == '.') {
+            for (int i = 0; i < 26; i++) {
+                if (node->children[i] &&
+                    dfs(node->children[i], word, index + 1)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        int pos = ch - 'a';
 
         if (!node->children[pos]) {
             return false;
