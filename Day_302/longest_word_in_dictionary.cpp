@@ -4,27 +4,15 @@ public:
         sort(words.begin(), words.end());
 
         unordered_set<string> st;
-
-        for (string word : words) {
-            st.insert(word);
-        }
-
         string answer = "";
 
         for (string word : words) {
-            bool valid = true;
+            if (word.size() == 1 || st.count(word.substr(0, word.size() - 1))) {
+                st.insert(word);
 
-            for (int i = 1; i < word.size(); i++) {
-                string prefix = word.substr(0, i);
-
-                if (!st.count(prefix)) {
-                    valid = false;
-                    break;
+                if (word.size() > answer.size()) {
+                    answer = word;
                 }
-            }
-
-            if (valid && word.size() >  answer.size()) {
-                answer = word;
             }
         }
 
