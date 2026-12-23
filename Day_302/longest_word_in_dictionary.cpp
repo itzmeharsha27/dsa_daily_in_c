@@ -9,6 +9,21 @@ public:
             st.insert(word);
         }
 
-        return "";
+        string answer = "";
+
+        for (string word : words) {
+            bool valid = true;
+
+            for (int i = 1; i < word.size(); i++) {
+                string prefix = word.substr(0, i);
+
+                if (!st.count(prefix)) {
+                    valid = false;
+                    break;
+                }
+            }
+        }
+
+        return answer;
     }
 };
