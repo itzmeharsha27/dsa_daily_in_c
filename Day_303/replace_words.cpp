@@ -1,25 +1,19 @@
 class Solution {
+    struct Node {
+        Node* children[26] = {};
+        bool isEnd = false;
+    };
+
 public:
     string replaceWords(vector<string>& dictionary, string sentence) {
-        unordered_set<string> roots(dictionary.begin(), dictionary.end());
+        Node* root = new Node();
 
         stringstream ss(sentence);
         string word, result;
 
         while (ss >> word) {
-            string replacement = word;
-
-            for (int i = 1; i <= word.size(); i++) {
-                string prefix = word.substr(0, i);
-
-                if (roots.count(prefix)) {
-                    replacement = prefix;
-                    break;
-                }
-            }
-
             if (!result.empty()) result += " ";
-            result += replacement;
+            result += word;
         }
 
         return result;
