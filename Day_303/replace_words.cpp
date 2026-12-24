@@ -22,7 +22,7 @@ class Solution {
         curr->isEnd = true;
     }
 
-    string findRoot(const string& word) {
+    string replaceWord(const string& word) {
         Node* curr = root;
         string prefix;
 
@@ -53,7 +53,7 @@ public:
 
         while (ss >> word) {
             if (!result.empty()) result += " ";
-            result += findRoot(word);
+            result += replaceWord(word);
         }
 
         return result;
