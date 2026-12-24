@@ -1,10 +1,7 @@
 class Solution {
 public:
     string replaceWords(vector<string>& dictionary, string sentence) {
-        sort(dictionary.begin(), dictionary.end(),
-             [](string a, string b) {
-                 return a.size() < b.size();
-             });
+        unordered_set<string> roots(dictionary.begin(), dictionary.end());
 
         stringstream ss(sentence);
         string word, result;
@@ -12,9 +9,11 @@ public:
         while (ss >> word) {
             string replacement = word;
 
-            for (string root : dictionary) {
-                if (word.find(root) == 0) {
-                    replacement = root;
+            for (int i = 1; i <= word.size(); i++) {
+                string prefix = word.substr(0, i);
+
+                if (roots.count(prefix)) {
+                    replacement = prefix;
                     break;
                 }
             }
