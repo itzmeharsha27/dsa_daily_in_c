@@ -22,6 +22,24 @@ class Solution {
         curr->isEnd = true;
     }
 
+    string findRoot(const string& word) {
+        Node* curr = root;
+        string prefix;
+
+        for (char ch : word) {
+            int idx = ch - 'a';
+
+            if (!curr->children[idx]) return word;
+
+            curr = curr->children[idx];
+            prefix += ch;
+
+            if (curr->isEnd) return prefix;
+        }
+
+        return word;
+    }
+
 public:
     string replaceWords(vector<string>& dictionary, string sentence) {
         root = new Node();
@@ -30,14 +48,6 @@ public:
             insert(word);
         }
 
-        stringstream ss(sentence);
-        string word, result;
-
-        while (ss >> word) {
-            if (!result.empty()) result += " ";
-            result += word;
-        }
-
-        return result;
+        return sentence;
     }
 };
