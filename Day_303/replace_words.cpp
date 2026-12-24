@@ -1,6 +1,11 @@
 class Solution {
 public:
     string replaceWords(vector<string>& dictionary, string sentence) {
+        sort(dictionary.begin(), dictionary.end(),
+             [](string a, string b) {
+                 return a.size() < b.size();
+             });
+
         stringstream ss(sentence);
         string word, result;
 
@@ -8,8 +13,9 @@ public:
             string replacement = word;
 
             for (string root : dictionary) {
-                if (word.find(root) == 0 && root.size() < replacement.size()) {
+                if (word.find(root) == 0) {
                     replacement = root;
+                    break;
                 }
             }
 
