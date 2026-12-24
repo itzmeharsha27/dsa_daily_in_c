@@ -48,6 +48,14 @@ public:
             insert(word);
         }
 
-        return sentence;
+        stringstream ss(sentence);
+        string word, result;
+
+        while (ss >> word) {
+            if (!result.empty()) result += " ";
+            result += findRoot(word);
+        }
+
+        return result;
     }
 };
