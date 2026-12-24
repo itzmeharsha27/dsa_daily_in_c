@@ -4,9 +4,31 @@ class Solution {
         bool isEnd = false;
     };
 
+    Node* root = new Node();
+
+    void insert(const string& word) {
+        Node* curr = root;
+
+        for (char ch : word) {
+            int idx = ch - 'a';
+
+            if (!curr->children[idx]) {
+                curr->children[idx] = new Node();
+            }
+
+            curr = curr->children[idx];
+        }
+
+        curr->isEnd = true;
+    }
+
 public:
     string replaceWords(vector<string>& dictionary, string sentence) {
-        Node* root = new Node();
+        root = new Node();
+
+        for (const string& word : dictionary) {
+            insert(word);
+        }
 
         stringstream ss(sentence);
         string word, result;
