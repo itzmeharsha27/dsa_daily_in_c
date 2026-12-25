@@ -5,11 +5,29 @@ class Solution {
 
     Node* root = new Node();
 
+    void insert(const string& word) {
+        Node* curr = root;
+
+        for (char ch : word) {
+            int idx = ch - 'a';
+
+            if (!curr->children[idx]) {
+                curr->children[idx] = new Node();
+            }
+
+            curr = curr->children[idx];
+        }
+    }
+
 public:
     vector<vector<string>> suggestedProducts(
         vector<string>& products, string searchWord) {
 
-        sort(products.begin(), products.end());
+        root = new Node();
+
+        for (const string& product : products) {
+            insert(product);
+        }
 
         vector<vector<string>> result;
 
