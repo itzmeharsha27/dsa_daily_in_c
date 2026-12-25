@@ -46,7 +46,7 @@ public:
             }
 
             if (curr) {
-                result.push_back(curr->suggestions);
+                result.push_back (curr->suggestions);
             } else {
                 result.push_back({});
             }
