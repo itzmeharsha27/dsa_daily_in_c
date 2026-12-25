@@ -6,9 +6,11 @@ public:
         sort(products.begin(), products.end());
 
         vector<vector<string>> result;
+        string prefix;
 
-        for (int i = 1; i <= searchWord.size(); i++) {
-            string prefix = searchWord.substr(0, i);
+        for (char ch : searchWord) {
+            prefix += ch;
+
             vector<string> suggestions;
 
             for (string product : products) {
