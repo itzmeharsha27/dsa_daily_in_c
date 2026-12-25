@@ -1,6 +1,7 @@
 class Solution {
     struct Node {
         Node* children[26] = {};
+        vector<string> suggestions;
     };
 
     Node* root = new Node();
@@ -16,6 +17,10 @@ class Solution {
             }
 
             curr = curr->children[idx];
+
+            if (curr->suggestions.size() < 3) {
+                curr->suggestions.push_back(word);
+            }
         }
     }
 
@@ -23,6 +28,7 @@ public:
     vector<vector<string>> suggestedProducts(
         vector<string>& products, string searchWord) {
 
+        sort(products.begin(), products.end());
         root = new Node();
 
         for (const string& product : products) {
@@ -30,11 +36,6 @@ public:
         }
 
         vector<vector<string>> result;
-
-        for (int i = 1; i <= searchWord.size(); i++) {
-            result.push_back({});
-        }
-
         return result;
     }
 };
