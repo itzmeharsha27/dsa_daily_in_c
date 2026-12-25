@@ -36,6 +36,22 @@ public:
         }
 
         vector<vector<string>> result;
+        Node* curr = root;
+
+        for (char ch : searchWord) {
+            int idx = ch - 'a';
+
+            if (curr) {
+                curr = curr->children[idx];
+            }
+
+            if (curr) {
+                result.push_back(curr->suggestions);
+            } else {
+                result.push_back({});
+            }
+        }
+
         return result;
     }
 };
