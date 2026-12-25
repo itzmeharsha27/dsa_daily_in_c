@@ -1,4 +1,10 @@
 class Solution {
+    struct Node {
+        Node* children[26] = {};
+    };
+
+    Node* root = new Node();
+
 public:
     vector<vector<string>> suggestedProducts(
         vector<string>& products, string searchWord) {
@@ -6,22 +12,9 @@ public:
         sort(products.begin(), products.end());
 
         vector<vector<string>> result;
-        string prefix;
 
-        for (char ch : searchWord) {
-            prefix += ch;
-
-            vector<string> suggestions;
-
-            for (string product : products) {
-                if (product.find(prefix) == 0) {
-                    suggestions.push_back(product);
-
-                    if (suggestions.size() == 3) break;
-                }
-            }
-
-            result.push_back(suggestions);
+        for (int i = 1; i <= searchWord.size(); i++) {
+            result.push_back({});
         }
 
         return result;
