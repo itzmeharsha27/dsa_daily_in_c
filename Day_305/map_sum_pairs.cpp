@@ -1,26 +1,18 @@
 class MapSum {
-    unordered_map<string, int> mp;
+    struct Node {
+        Node* children[26] = {};
+        int value = 0;
+    };
 
-    bool startsWith(string word, string prefix) {
-        return word.find(prefix) == 0;
-    }
+    Node* root = new Node();
 
 public:
     MapSum() {}
 
     void insert(string key, int val) {
-        mp[key] = val;
     }
 
     int sum(string prefix) {
-        int total = 0;
-
-        for (auto& entry : mp) {
-            if (startsWith(entry.first, prefix)) {
-                total += entry.second;
-            }
-        }
-
-        return total;
+        return 0;
     }
 };
