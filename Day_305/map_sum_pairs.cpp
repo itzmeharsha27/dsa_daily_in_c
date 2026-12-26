@@ -6,6 +6,22 @@ class MapSum {
 
     Node* root = new Node();
 
+    Node* findPrefix(string prefix) {
+        Node* curr = root;
+
+        for (char ch : prefix) {
+            int idx = ch - 'a';
+
+            if (!curr->children[idx]) {
+                return nullptr;
+            }
+
+            curr = curr->children[idx];
+        }
+
+        return curr;
+    }
+
 public:
     MapSum() {}
 
