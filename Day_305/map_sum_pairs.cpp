@@ -12,14 +12,24 @@ class MapSum {
         for (char ch : prefix) {
             int idx = ch - 'a';
 
-            if (!curr->children[idx]) {
-                return nullptr;
-            }
+            if (!curr->children[idx]) return nullptr;
 
             curr = curr->children[idx];
         }
 
         return curr;
+    }
+
+    int calculateSum(Node* curr) {
+        if (!curr) return 0;
+
+        int total = curr->value;
+
+        for (Node* child : curr->children) {
+            total += calculateSum(child);
+        }
+
+        return total;
     }
 
 public:
@@ -42,6 +52,8 @@ public:
     }
 
     int sum(string prefix) {
-        return 0;
+        Node* curr = findPrefix(prefix);
+
+        return calculateSum(curr);
     }
 };
