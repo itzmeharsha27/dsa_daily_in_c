@@ -5,6 +5,23 @@ class MapSum {
     };
 
     Node* root = new Node();
+    unordered_map<string, int> mp;
+
+    void insertKey(string key, int val) {
+        Node* curr = root;
+
+        for (char ch : key) {
+            int idx = ch - 'a';
+
+            if (!curr->children[idx]) {
+                curr->children[idx] = new Node();
+            }
+
+            curr = curr->children[idx];
+        }
+
+        curr->value = val;
+    }
 
     Node* findPrefix(string prefix) {
         Node* curr = root;
@@ -36,24 +53,11 @@ public:
     MapSum() {}
 
     void insert(string key, int val) {
-        Node* curr = root;
-
-        for (char ch : key) {
-            int idx = ch - 'a';
-
-            if (!curr->children[idx]) {
-                curr->children[idx] = new Node();
-            }
-
-            curr = curr->children[idx];
-        }
-
-        curr->value = val;
+        mp[key] = val;
+        insertKey(key, val);
     }
 
     int sum(string prefix) {
-        Node* curr = findPrefix(prefix);
-
-        return calculateSum(curr);
+        return calculateSum(findPrefix(prefix));
     }
 };
