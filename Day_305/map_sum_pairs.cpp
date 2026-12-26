@@ -1,6 +1,10 @@
 class MapSum {
     unordered_map<string, int> mp;
 
+    bool startsWith(string word, string prefix) {
+        return word.find(prefix) == 0;
+    }
+
 public:
     MapSum() {}
 
@@ -12,7 +16,7 @@ public:
         int total = 0;
 
         for (auto& entry : mp) {
-            if (entry.first.find(prefix) == 0) {
+            if (startsWith(entry.first, prefix)) {
                 total += entry.second;
             }
         }
