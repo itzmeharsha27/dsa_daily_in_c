@@ -1,14 +1,21 @@
 class MapSum {
     struct Node {
         Node* children[26] = {};
-        int value = 0;
+        int sum = 0;
     };
 
     Node* root = new Node();
     unordered_map<string, int> mp;
 
-    void insertKey(string key, int val) {
+public:
+    MapSum() {}
+
+    void insert(string key, int val) {
+        int diff = val - mp[key];
+        mp[key] = val;
+
         Node* curr = root;
+        curr->sum += diff;
 
         for (char ch : key) {
             int idx = ch - 'a';
@@ -18,46 +25,23 @@ class MapSum {
             }
 
             curr = curr->children[idx];
+            curr->sum += diff;
         }
-
-        curr->value = val;
     }
 
-    Node* findPrefix(string prefix) {
+    int sum(string prefix) {
         Node* curr = root;
 
         for (char ch : prefix) {
             int idx = ch - 'a';
 
-            if (!curr->children[idx]) return nullptr;
+            if (!curr->children[idx]) {
+                return 0;
+            }
 
             curr = curr->children[idx];
         }
 
-        return curr;
-    }
-
-    int calculateSum(Node* curr) {
-        if (!curr) return 0;
-
-        int total = curr->value;
-
-        for (Node* child : curr->children) {
-            total += calculateSum(child);
-        }
-
-        return total;
-    }
-
-public:
-    MapSum() {}
-
-    void insert(string key, int val) {
-        mp[key] = val;
-        insertKey(key, val);
-    }
-
-    int sum(string prefix) {
-        return calculateSum(findPrefix(prefix));
+        return curr->sum;
     }
 };
