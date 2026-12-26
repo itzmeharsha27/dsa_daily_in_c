@@ -10,6 +10,19 @@ public:
     MapSum() {}
 
     void insert(string key, int val) {
+        Node* curr = root;
+
+        for (char ch : key) {
+            int idx = ch - 'a';
+
+            if (!curr->children[idx]) {
+                curr->children[idx] = new Node();
+            }
+
+            curr = curr->children[idx];
+        }
+
+        curr->value = val;
     }
 
     int sum(string prefix) {
