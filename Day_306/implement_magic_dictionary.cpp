@@ -22,6 +22,25 @@ class MagicDictionary {
         curr->isEnd = true;
     }
 
+    bool dfs(Node* curr, string& word, int pos, int changed) {
+        if (pos == word.size()) {
+            return changed == 1 && curr->isEnd;
+        }
+
+        for (int i = 0; i < 26; i++) {
+            if (!curr->children[i]) continue;
+
+            int nextChanged = changed + (i != word[pos] - 'a');
+
+            if (nextChanged <= 1 &&
+                dfs(curr->children[i], word, pos + 1, nextChanged)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 public:
     MagicDictionary() {}
 
@@ -34,6 +53,6 @@ public:
     }
 
     bool search(string searchWord) {
-        return false;
+        return dfs(root, searchWord, 0, 0);
     }
 };
