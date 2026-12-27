@@ -1,5 +1,5 @@
 class MagicDictionary {
-    unordered_set<string> words;
+    vector<string> words;
 
     bool oneDifference(string a, string b) {
         if (a.size() != b.size()) return false;
@@ -8,6 +8,8 @@ class MagicDictionary {
 
         for (int i = 0; i < a.size(); i++) {
             if (a[i] != b[i]) diff++;
+
+            if (diff > 1) return false;
         }
 
         return diff == 1;
@@ -17,9 +19,7 @@ public:
     MagicDictionary() {}
 
     void buildDict(vector<string> dictionary) {
-        for (string word : dictionary) {
-            words.insert(word);
-        }
+        words = dictionary;
     }
 
     bool search(string searchWord) {
