@@ -6,7 +6,7 @@ class MagicDictionary {
 
     Node* root = new Node();
 
-    void insert(string word) {
+    void insert(const string& word) {
         Node* curr = root;
 
         for (char ch : word) {
@@ -22,8 +22,8 @@ class MagicDictionary {
         curr->isEnd = true;
     }
 
-    bool dfs(Node* curr, string& word, int pos, int changed) {
-        if (!curr) return false;
+    bool dfs(Node* curr, const string& word,
+             int pos, int changed) {
 
         if (pos == word.size()) {
             return changed == 1 && curr->isEnd;
@@ -49,7 +49,7 @@ public:
     void buildDict(vector<string> dictionary) {
         root = new Node();
 
-        for (string word : dictionary) {
+        for (const string& word : dictionary) {
             insert(word);
         }
     }
