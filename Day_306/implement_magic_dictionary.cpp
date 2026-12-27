@@ -23,6 +23,8 @@ class MagicDictionary {
     }
 
     bool dfs(Node* curr, string& word, int pos, int changed) {
+        if (changed > 1) return false;
+
         if (pos == word.size()) {
             return changed == 1 && curr->isEnd;
         }
@@ -30,10 +32,10 @@ class MagicDictionary {
         for (int i = 0; i < 26; i++) {
             if (!curr->children[i]) continue;
 
-            int nextChanged = changed + (i != word[pos] - 'a');
+            int difference = (i != word[pos] - 'a');
 
-            if (nextChanged <= 1 &&
-                dfs(curr->children[i], word, pos + 1, nextChanged)) {
+            if (dfs(curr->children[i], word, pos + 1,
+                    changed + difference)) {
                 return true;
             }
         }
