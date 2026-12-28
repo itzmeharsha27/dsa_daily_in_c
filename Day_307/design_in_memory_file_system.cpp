@@ -15,25 +15,27 @@ public:
 
         set<string> result;
 
+        string prefix = path == "/" ? "/" : path + "/";
+
         for (const string& dir : directories) {
-            if (dir == path) continue;
+            if (dir == path || dir.find(prefix) != 0) continue;
 
-            size_t pos = path == "/" ? 0 : path.size() + 1;
+            string remaining = dir.substr(prefix.size());
 
-            if (dir.substr(0, path == "/" ? 1 : path.size()) == path &&
-                dir.find('/', pos) == string::npos) {
-                result.insert(dir.substr(pos));
+            if (remaining.find('/') == string::npos) {
+                result.insert(remaining);
             }
         }
 
         for (const auto& entry : files) {
-            const string& file = entry.first;
+            string file = entry.first;
 
-            size_t pos = path == "/" ? 0 : path.size() + 1;
+            if (file.find(prefix) != 0) continue;
 
-            if (file.substr(0, path == "/" ? 1 : path.size()) == path &&
-                file.find('/', pos) == string::npos) {
-                result.insert(file.substr(pos));
+            string remaining = file.substr(prefix.size());
+
+            if (remaining.find('/') == string::npos) {
+                result.insert(remaining);
             }
         }
 
