@@ -1,65 +1,75 @@
 class FileSystem {
-    unordered_map<string, string> files;
-    unordered_set<string> directories;
+    struct Node {
+        map<string, Node*> children;
+        string content;
+        bool isFile = false;
+    };
 
-public:
-    FileSystem() {
-        directories.insert("/");
-    }
+    Node* root = new Node();
 
-    vector<string> ls(string path) {
-        if (files.count(path)) {
-            size_t pos = path.find_last_of('/');
-            return {path.substr(pos + 1)};
-        }
-
-        set<string> result;
-
-        string prefix = path == "/" ? "/" : path + "/";
-
-        for (const string& dir : directories) {
-            if (dir == path || dir.find(prefix) != 0) continue;
-
-            string remaining = dir.substr(prefix.size());
-
-            if (remaining.find('/') == string::npos) {
-                result.insert(remaining);
-            }
-        }
-
-        for (const auto& entry : files) {
-            string file = entry.first;
-
-            if (file.find(prefix) != 0) continue;
-
-            string remaining = file.substr(prefix.size());
-
-            if (remaining.find('/') == string::npos) {
-                result.insert(remaining);
-            }
-        }
-
-        return vector<string>(result.begin(), result.end());
-    }
-
-    void mkdir(string path) {
-        string current;
+    vector<string> split(string path) {
+        vector<string> parts;
         stringstream ss(path);
         string part;
 
         while (getline(ss, part, '/')) {
-            if (part.empty()) continue;
-
-            current += "/" + part;
-            directories.insert(current);
+            if (!part.empty()) {
+                parts.push_back(part);
+            }
         }
+
+        return parts;
+    }
+
+    Node* traverse(string path) {
+        Node* curr = root;
+
+        for (string part : split(path)) {
+            if (!curr->children.count(part)) {
+                curr->children[part] = new Node();
+            }
+
+            curr = curr->children[part];
+        }
+
+        return curr;
+    }
+
+public:
+    FileSystem() {}
+
+    vector<string> ls(string path) {
+        Node* curr = root;
+        vector<string> parts = split(path);
+
+        for (string part : parts) {
+            curr = curr->children[part];
+        }
+
+        if (curr->isFile) {
+            return {parts.back()};
+        }
+
+        vector<string> result;
+
+        for (auto& entry : curr->children) {
+            result.push_back(entry.first);
+        }
+
+        return result;
+    }
+
+    void mkdir(string path) {
+        traverse(path);
     }
 
     void addContentToFile(string filePath, string content) {
-        files[filePath] += content;
+        Node* curr = traverse(filePath);
+        curr->isFile = true;
+        curr->content += content;
     }
 
     string readContentFromFile(string filePath) {
-        return files[filePath];
+        return traverse(filePath)->content;
     }
 };
