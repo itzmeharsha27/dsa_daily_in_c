@@ -13,7 +13,6 @@ public:
 
     void mkdir(string path) {
         string current;
-
         stringstream ss(path);
         string part;
 
@@ -26,6 +25,7 @@ public:
     }
 
     void addContentToFile(string filePath, string content) {
+        files[filePath] += content;
     }
 
     string readContentFromFile(string filePath) {
