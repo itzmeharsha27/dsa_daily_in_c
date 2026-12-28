@@ -8,7 +8,36 @@ public:
     }
 
     vector<string> ls(string path) {
-        return {};
+        if (files.count(path)) {
+            size_t pos = path.find_last_of('/');
+            return {path.substr(pos + 1)};
+        }
+
+        set<string> result;
+
+        for (const string& dir : directories) {
+            if (dir == path) continue;
+
+            size_t pos = path == "/" ? 0 : path.size() + 1;
+
+            if (dir.substr(0, path == "/" ? 1 : path.size()) == path &&
+                dir.find('/', pos) == string::npos) {
+                result.insert(dir.substr(pos));
+            }
+        }
+
+        for (const auto& entry : files) {
+            const string& file = entry.first;
+
+            size_t pos = path == "/" ? 0 : path.size() + 1;
+
+            if (file.substr(0, path == "/" ? 1 : path.size()) == path &&
+                file.find('/', pos) == string::npos) {
+                result.insert(file.substr(pos));
+            }
+        }
+
+        return vector<string>(result.begin(), result.end());
     }
 
     void mkdir(string path) {
