@@ -29,6 +29,6 @@ public:
     }
 
     string readContentFromFile(string filePath) {
-        return "";
+        return files[filePath];
     }
 };
