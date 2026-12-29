@@ -12,6 +12,14 @@ public:
     }
 
     vector<string> input(char c) {
+        if (c == '#') {
+            frequency[current]++;
+            current.clear();
+            return {};
+        }
+
+        current += c;
+
         return {};
     }
 };
