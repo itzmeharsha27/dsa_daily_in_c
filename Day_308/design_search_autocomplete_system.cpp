@@ -28,6 +28,15 @@ public:
             }
         }
 
+        sort(result.begin(), result.end(),
+             [&](string a, string b) {
+                 if (frequency[a] != frequency[b]) {
+                     return frequency[a] > frequency[b];
+                 }
+
+                 return a < b;
+             });
+
         return result;
     }
 };
