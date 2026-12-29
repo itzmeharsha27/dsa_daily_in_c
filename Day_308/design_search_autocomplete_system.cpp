@@ -20,6 +20,14 @@ public:
 
         current += c;
 
-        return {};
+        vector<string> result;
+
+        for (auto& entry : frequency) {
+            if (entry.first.find(current) == 0) {
+                result.push_back(entry.first);
+            }
+        }
+
+        return result;
     }
 };
