@@ -37,6 +37,10 @@ public:
                  return a < b;
              });
 
+        if (result.size() > 3) {
+            result.resize(3);
+        }
+
         return result;
     }
 };
