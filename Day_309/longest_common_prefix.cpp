@@ -1,20 +1,38 @@
 class Solution {
+    bool isCommon(vector<string>& strs, int len) {
+        string prefix = strs[0].substr(0, len);
+
+        for (int i = 1; i < strs.size(); i++) {
+            if (strs[i].substr(0, len) != prefix) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
 public:
     string longestCommonPrefix(vector<string>& strs) {
         if (strs.empty()) return "";
 
-        sort(strs.begin(), strs.end());
+        int minLen = strs[0].size();
 
-        string first = strs.front();
-        string last = strs.back();
-
-        int i = 0;
-
-        while (i < first.size() && i < last.size() &&
-               first[i] == last[i]) {
-            i++;
+        for (string& s : strs) {
+            minLen = min(minLen, (int)s.size());
         }
 
-        return first.substr(0, i);
+        int low = 0, high = minLen;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+
+            if (isCommon(strs, mid)) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return strs[0].substr(0, high + 1);
     }
 };
