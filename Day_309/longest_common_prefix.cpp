@@ -1,38 +1,52 @@
 class Solution {
-    bool isCommon(vector<string>& strs, int len) {
-        string prefix = strs[0].substr(0, len);
+    struct Node {
+        Node* children[26] = {};
+        int count = 0;
+    };
 
-        for (int i = 1; i < strs.size(); i++) {
-            if (strs[i].substr(0, len) != prefix) {
-                return false;
-            }
-        }
-
-        return true;
-    }
+    Node* root = new Node();
 
 public:
     string longestCommonPrefix(vector<string>& strs) {
         if (strs.empty()) return "";
 
-        int minLen = strs[0].size();
+        root = new Node();
 
-        for (string& s : strs) {
-            minLen = min(minLen, (int)s.size());
-        }
+        for (string& word : strs) {
+            Node* curr = root;
 
-        int low = 0, high = minLen;
+            for (char ch : word) {
+                int idx = ch - 'a';
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
+                if (!curr->children[idx]) {
+                    curr->children[idx] = new Node();
+                }
 
-            if (isCommon(strs, mid)) {
-                low = mid + 1;
-            } else {
-                high = mid - 1;
+                curr = curr->children[idx];
+                curr->count++;
             }
         }
 
-        return strs[0].substr(0, high + 1);
+        string result;
+        Node* curr = root;
+
+        while (true) {
+            int next = -1;
+
+            for (int i = 0; i < 26; i++) {
+                if (curr->children[i] &&
+                    curr->children[i]->count == strs.size()) {
+                    next = i;
+                    break;
+                }
+            }
+
+            if (next == -1) break;
+
+            result += char('a' + next);
+            curr = curr->children[next];
+        }
+
+        return result;
     }
 };
