@@ -3,7 +3,7 @@ using namespace std;
 
 class Trie {
     struct Node {
-        unordered_map<char, Node*> children;
+        Node* children[26] = {};
         bool isEnd = false;
     };
 
@@ -18,10 +18,12 @@ public:
         Node* current = root;
 
         for (char ch : word) {
-            if (current->children.find(ch) == current->children.end())
-                current->children[ch] = new Node();
+            int index = ch - 'a';
 
-            current = current->children[ch];
+            if (current->children[index] == nullptr)
+                current->children[index] = new Node();
+
+            current = current->children[index];
         }
 
         current->isEnd = true;
@@ -31,10 +33,12 @@ public:
         Node* current = root;
 
         for (char ch : word) {
-            if (current->children.find(ch) == current->children.end())
+            int index = ch - 'a';
+
+            if (current->children[index] == nullptr)
                 return false;
 
-            current = current->children[ch];
+            current = current->children[index];
         }
 
         return current->isEnd;
@@ -44,10 +48,12 @@ public:
         Node* current = root;
 
         for (char ch : prefix) {
-            if (current->children.find(ch) == current->children.end())
+            int index = ch - 'a';
+
+            if (current->children[index] == nullptr)
                 return false;
 
-            current = current->children[ch];
+            current = current->children[index];
         }
 
         return true;
