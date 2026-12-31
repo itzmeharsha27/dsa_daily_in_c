@@ -2,7 +2,7 @@
 using namespace std;
 
 class Trie {
-    unordered_set<string> words;
+    set<string> words;
 
 public:
     Trie() {}
@@ -12,14 +12,15 @@ public:
     }
 
     bool search(string word) {
-        return words.count(word) > 0;
+        return words.find(word) != words.end();
     }
 
     bool startsWith(string prefix) {
-        for (string word : words) {
-            if (word.compare(0, prefix.size(), prefix) == 0)
-                return true;
-        }
-        return false;
+        auto it = words.lower_bound(prefix);
+
+        if (it == words.end())
+            return false;
+
+        return it->compare(0, prefix.size(), prefix) == 0;
     }
 };
