@@ -2,28 +2,54 @@
 using namespace std;
 
 class Trie {
-    vector<string> words;
+    struct Node {
+        unordered_map<char, Node*> children;
+        bool isEnd = false;
+    };
+
+    Node* root;
 
 public:
-    Trie() {}
+    Trie() {
+        root = new Node();
+    }
 
     void insert(string word) {
-        words.push_back(word);
+        Node* current = root;
+
+        for (char ch : word) {
+            if (current->children.find(ch) == current->children.end())
+                current->children[ch] = new Node();
+
+            current = current->children[ch];
+        }
+
+        current->isEnd = true;
     }
 
     bool search(string word) {
-        for (string stored : words) {
-            if (stored == word)
-                return true;
+        Node* current = root;
+
+        for (char ch : word) {
+            if (current->children.find(ch) == current->children.end())
+                return false;
+
+            current = current->children[ch];
         }
-        return false;
+
+        return current->isEnd;
     }
 
     bool startsWith(string prefix) {
-        for (string stored : words) {
-            if (stored.compare(0, prefix.size(), prefix) == 0)
-                return true;
+        Node* current = root;
+
+        for (char ch : prefix) {
+            if (current->children.find(ch) == current->children.end())
+                return false;
+
+            current = current->children[ch];
         }
-        return false;
+
+        return true;
     }
 };
