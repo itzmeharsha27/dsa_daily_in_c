@@ -3,49 +3,47 @@ using namespace std;
 
 class Trie {
     struct Node {
-        Node* children[26] = {};
+        array<unique_ptr<Node>, 26> children;
         bool isEnd = false;
     };
 
-    Node* root;
+    Node root;
 
-    Node* findNode(string word) {
-        Node* current = root;
+    const Node* findNode(string word) const {
+        const Node* current = &root;
 
         for (char ch : word) {
             int index = ch - 'a';
 
-            if (current->children[index] == nullptr)
+            if (!current->children[index])
                 return nullptr;
 
-            current = current->children[index];
+            current = current->children[index].get();
         }
 
         return current;
     }
 
 public:
-    Trie() {
-        root = new Node();
-    }
+    Trie() {}
 
     void insert(string word) {
-        Node* current = root;
+        Node* current = &root;
 
         for (char ch : word) {
             int index = ch - 'a';
 
-            if (current->children[index] == nullptr)
-                current->children[index] = new Node();
+            if (!current->children[index])
+                current->children[index] = make_unique<Node>();
 
-            current = current->children[index];
+            current = current->children[index].get();
         }
 
         current->isEnd = true;
     }
 
     bool search(string word) {
-        Node* node = findNode(word);
+        const Node* node = findNode(word);
         return node != nullptr && node->isEnd;
     }
 
