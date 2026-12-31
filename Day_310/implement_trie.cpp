@@ -2,25 +2,28 @@
 using namespace std;
 
 class Trie {
-    set<string> words;
+    vector<string> words;
 
 public:
     Trie() {}
 
     void insert(string word) {
-        words.insert(word);
+        words.push_back(word);
     }
 
     bool search(string word) {
-        return words.find(word) != words.end();
+        for (string stored : words) {
+            if (stored == word)
+                return true;
+        }
+        return false;
     }
 
     bool startsWith(string prefix) {
-        auto it = words.lower_bound(prefix);
-
-        if (it == words.end())
-            return false;
-
-        return it->compare(0, prefix.size(), prefix) == 0;
+        for (string stored : words) {
+            if (stored.compare(0, prefix.size(), prefix) == 0)
+                return true;
+        }
+        return false;
     }
 };
