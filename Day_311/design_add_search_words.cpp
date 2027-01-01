@@ -2,33 +2,53 @@
 using namespace std;
 
 class WordDictionary {
-    unordered_set<string> words;
+    struct Node {
+        unordered_map<char, Node*> children;
+        bool isEnd = false;
+    };
 
-public:
-    WordDictionary() {}
+    Node* root;
 
-    void addWord(string word) {
-        words.insert(word);
-    }
+    bool dfs(Node* current, string& word, int index) {
+        if (index == word.size())
+            return current->isEnd;
 
-    bool search(string word) {
-        for (const string& stored : words) {
-            if (stored.size() != word.size())
-                continue;
+        char ch = word[index];
 
-            bool match = true;
+        if (ch != '.') {
+            if (!current->children.count(ch))
+                return false;
 
-            for (int i = 0; i < word.size(); i++) {
-                if (word[i] != '.' && word[i] != stored[i]) {
-                    match = false;
-                    break;
-                }
-            }
+            return dfs(current->children[ch], word, index + 1);
+        }
 
-            if (match)
+        for (auto& child : current->children) {
+            if (dfs(child.second, word, index + 1))
                 return true;
         }
 
         return false;
+    }
+
+public:
+    WordDictionary() {
+        root = new Node();
+    }
+
+    void addWord(string word) {
+        Node* current = root;
+
+        for (char ch : word) {
+            if (!current->children.count(ch))
+                current->children[ch] = new Node();
+
+            current = current->children[ch];
+        }
+
+        current->isEnd = true;
+    }
+
+    bool search(string word) {
+        return dfs(root, word, 0);
     }
 };
