@@ -9,27 +9,28 @@ class WordDictionary {
 
     Node* root;
 
-    bool dfs(Node* current, string& word, int index) {
+    bool dfs(Node* node, const string& word, int index) {
         if (index == word.size())
-            return current->isEnd;
+            return node->isEnd;
 
-        if (word[index] != '.') {
-            int pos = word[index] - 'a';
+        if (word[index] == '.') {
+            for (int i = 0; i < 26; i++) {
+                Node* next = node->children[i];
 
-            if (current->children[pos] == nullptr)
-                return false;
-
-            return dfs(current->children[pos], word, index + 1);
-        }
-
-        for (int i = 0; i < 26; i++) {
-            if (current->children[i] != nullptr) {
-                if (dfs(current->children[i], word, index + 1))
+                if (next != nullptr && dfs(next, word, index + 1))
                     return true;
             }
+
+            return false;
         }
 
-        return false;
+        int pos = word[index] - 'a';
+        Node* next = node->children[pos];
+
+        if (next == nullptr)
+            return false;
+
+        return dfs(next, word, index + 1);
     }
 
 public:
