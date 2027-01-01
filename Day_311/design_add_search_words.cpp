@@ -3,7 +3,7 @@ using namespace std;
 
 class WordDictionary {
     struct Node {
-        unordered_map<char, Node*> children;
+        Node* children[26] = {};
         bool isEnd = false;
     };
 
@@ -13,18 +13,20 @@ class WordDictionary {
         if (index == word.size())
             return current->isEnd;
 
-        char ch = word[index];
+        if (word[index] != '.') {
+            int pos = word[index] - 'a';
 
-        if (ch != '.') {
-            if (!current->children.count(ch))
+            if (current->children[pos] == nullptr)
                 return false;
 
-            return dfs(current->children[ch], word, index + 1);
+            return dfs(current->children[pos], word, index + 1);
         }
 
-        for (auto& child : current->children) {
-            if (dfs(child.second, word, index + 1))
-                return true;
+        for (int i = 0; i < 26; i++) {
+            if (current->children[i] != nullptr) {
+                if (dfs(current->children[i], word, index + 1))
+                    return true;
+            }
         }
 
         return false;
@@ -39,10 +41,12 @@ public:
         Node* current = root;
 
         for (char ch : word) {
-            if (!current->children.count(ch))
-                current->children[ch] = new Node();
+            int pos = ch - 'a';
 
-            current = current->children[ch];
+            if (current->children[pos] == nullptr)
+                current->children[pos] = new Node();
+
+            current = current->children[pos];
         }
 
         current->isEnd = true;
