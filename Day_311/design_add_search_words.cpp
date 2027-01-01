@@ -3,52 +3,59 @@ using namespace std;
 
 class WordDictionary {
     struct Node {
-        array<unique_ptr<Node>, 26> children;
+        Node* children[26] = {};
         bool isEnd = false;
     };
 
-    Node root;
+    Node* root;
 
     bool dfs(Node* node, const string& word, int index) {
         if (index == word.size())
             return node->isEnd;
 
-        if (word[index] == '.') {
-            for (auto& child : node->children) {
-                if (child && dfs(child.get(), word, index + 1))
+        char ch = word[index];
+
+        if (ch == '.') {
+            for (int i = 0; i < 26; i++) {
+                Node* next = node->children[i];
+
+                if (next != nullptr &&
+                    dfs(next, word, index + 1))
                     return true;
             }
 
             return false;
         }
 
-        int pos = word[index] - 'a';
+        int pos = ch - 'a';
 
-        if (!node->children[pos])
+        if (node->children[pos] == nullptr)
             return false;
 
-        return dfs(node->children[pos].get(), word, index + 1);
+        return dfs(node->children[pos], word, index + 1);
     }
 
 public:
-    WordDictionary() {}
+    WordDictionary() {
+        root = new Node();
+    }
 
-    void addWord(const string& word) {
-        Node* current = &root;
+    void addWord(string word) {
+        Node* current = root;
 
         for (char ch : word) {
             int pos = ch - 'a';
 
-            if (!current->children[pos])
-                current->children[pos] = make_unique<Node>();
+            if (current->children[pos] == nullptr)
+                current->children[pos] = new Node();
 
-            current = current->children[pos].get();
+            current = current->children[pos];
         }
 
         current->isEnd = true;
     }
 
-    bool search(const string& word) {
-        return dfs(&root, word, 0);
+    bool search(string word) {
+        return dfs(root, word, 0);
     }
 };
