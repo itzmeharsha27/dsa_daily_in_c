@@ -2,17 +2,17 @@
 using namespace std;
 
 class WordDictionary {
-    vector<string> words;
+    unordered_set<string> words;
 
 public:
     WordDictionary() {}
 
     void addWord(string word) {
-        words.push_back(word);
+        words.insert(word);
     }
 
     bool search(string word) {
-        for (string stored : words) {
+        for (const string& stored : words) {
             if (stored.size() != word.size())
                 continue;
 
