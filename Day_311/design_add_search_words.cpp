@@ -9,36 +9,7 @@ class WordDictionary {
 
     Node* root;
 
-    bool dfs(Node* node, const string& word, int index) {
-        if (index == word.size())
-            return node->isEnd;
-
-        if (word[index] == '.') {
-            for (int i = 0; i < 26; i++) {
-                Node* next = node->children[i];
-
-                if (next != nullptr && dfs(next, word, index + 1))
-                    return true;
-            }
-
-            return false;
-        }
-
-        int pos = word[index] - 'a';
-        Node* next = node->children[pos];
-
-        if (next == nullptr)
-            return false;
-
-        return dfs(next, word, index + 1);
-    }
-
-public:
-    WordDictionary() {
-        root = new Node();
-    }
-
-    void addWord(string word) {
+    void insertWord(const string& word) {
         Node* current = root;
 
         for (char ch : word) {
@@ -51,6 +22,37 @@ public:
         }
 
         current->isEnd = true;
+    }
+
+    bool dfs(Node* node, const string& word, int index) {
+        if (index == word.size())
+            return node->isEnd;
+
+        if (word[index] == '.') {
+            for (int i = 0; i < 26; i++) {
+                if (node->children[i] != nullptr &&
+                    dfs(node->children[i], word, index + 1))
+                    return true;
+            }
+
+            return false;
+        }
+
+        int pos = word[index] - 'a';
+
+        if (node->children[pos] == nullptr)
+            return false;
+
+        return dfs(node->children[pos], word, index + 1);
+    }
+
+public:
+    WordDictionary() {
+        root = new Node();
+    }
+
+    void addWord(string word) {
+        insertWord(word);
     }
 
     bool search(string word) {
