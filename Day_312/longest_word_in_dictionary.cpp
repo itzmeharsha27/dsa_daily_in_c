@@ -45,7 +45,7 @@ class Solution {
 public:
     string longestWord(vector<string>& words) {
         for (const string& word : words)
-            insert(word);
+            insert(word) ;
 
         string current = "";
         dfs(root, current) ;
