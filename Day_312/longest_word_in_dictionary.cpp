@@ -6,21 +6,16 @@ public:
     string longestWord(vector<string>& words) {
         sort(words.begin(), words.end());
 
-        unordered_set<string> st;
+        unordered_set<string> valid;
+        valid.insert("");
+
         string ans = "";
 
         for (string word : words) {
-            bool valid = true;
+            string prefix = word.substr(0, word.size() - 1);
 
-            for (int i = 1; i < word.size(); i++) {
-                if (!st.count(word.substr(0, i))) {
-                    valid = false;
-                    break;
-                }
-            }
-
-            if (valid) {
-                st.insert(word);
+            if (valid.count(prefix)) {
+                valid.insert(word);
 
                 if (word.size() > ans.size())
                     ans = word;
