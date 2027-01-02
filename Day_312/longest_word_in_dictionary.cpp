@@ -8,6 +8,7 @@ class Solution {
     };
 
     Node* root = new Node();
+    string ans = "";
 
     void insert(const string& word) {
         Node* current = root;
@@ -24,19 +25,19 @@ class Solution {
         current->isEnd = true;
     }
 
-    bool isValid(const string& word) {
-        Node* current = root;
-
-        for (char ch : word) {
-            int index = ch - 'a';
-
-            current = current->children[index];
-
-            if (!current || !current->isEnd)
-                return false;
+    void dfs(Node* node, string current) {
+        if (current.size() > ans.size() ||
+            (current.size() == ans.size() && current < ans)) {
+            ans = current;
         }
 
-        return true;
+        for (int i = 0; i < 26; i++) {
+            Node* next = node->children[i];
+
+            if (next && next->isEnd) {
+                dfs(next, current + char('a' + i));
+            }
+        }
     }
 
 public:
@@ -44,16 +45,7 @@ public:
         for (string word : words)
             insert(word);
 
-        string ans = "";
-
-        for (string word : words) {
-            if (isValid(word)) {
-                if (word.size() > ans.size() ||
-                    (word.size() == ans.size() && word < ans)) {
-                    ans = word;
-                }
-            }
-        }
+        dfs(root, "");
 
         return ans;
     }
