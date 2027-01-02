@@ -48,7 +48,7 @@ public:
             insert(word);
 
         string current = "";
-        dfs(root, current);
+        dfs(root, current) ;
 
         return ans;
     }
