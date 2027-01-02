@@ -4,9 +4,10 @@ using namespace std;
 class Solution {
 public:
     string longestWord(vector<string>& words) {
-        string ans = "";
+        sort(words.begin(), words.end());
 
-        unordered_set<string> st(words.begin(), words.end());
+        unordered_set<string> st;
+        string ans = "";
 
         for (string word : words) {
             bool valid = true;
@@ -19,10 +20,10 @@ public:
             }
 
             if (valid) {
-                if (word.size() > ans.size() ||
-                    (word.size() == ans.size() && word < ans)) {
+                st.insert(word);
+
+                if (word.size() > ans.size())
                     ans = word;
-                }
             }
         }
 
